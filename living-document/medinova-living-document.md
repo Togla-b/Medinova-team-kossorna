@@ -161,36 +161,25 @@ Dessa informationsluckor dokumenteras även i vår A/E/U-logg.
 
 ### 2.3 Diagram och dataflöden
 
-Gruppen ska ta fram en redigerbar systemkontextmodell som visar hur MediNovas system och dataflöden stödjer verksamhetens tjänster.
+Se vårt [systemdiagram](../Diagram-Medinova/Diagram.md) och den mer detaljerade beskrivningen av [patientinloggning och hämtning av laboratoriesvar](../Diagram-Medinova/Data_flows.md). Förklaringar av gränserna finns i [Trust-boundaries.md](../Diagram-Medinova/Trust-boundaries.md).
 
-Modellen ska innehålla:
+Diagrammet visar tillgångarna A01–A16, flödena F1–F10 och de olika zonerna enligt lärarens referensmodell. Det är underlag för analys, inte bevis på hur MediNovas faktiska system är konfigurerade. Vårt tidigare diagramutkast finns kvar som historik i Diagram.md. Flöde 1 och 2 nedan är workshopens två scenarier och ska inte förväxlas med diagrammets flödesnummer F1 och F2.
 
-- Externa aktörer och externa tjänster.
-- Centrala system och processer.
-- Datalager och känslig information.
-- Riktade och namngivna dataflöden.
-- Trust boundaries.
-- Kritiska externa beroenden.
-- En legend som förklarar diagrammets symboler.
+#### Flöde 1 – Patientinloggning
 
-Minst två viktiga dataflöden ska namnges och kunna följas i modellen.
+Patienten börjar inloggningen via patientportalen. I lärarens modell skickas en autentiseringsbegäran till identitetstjänsten, som kontrollerar inloggningsuppgifterna. Om kontrollen lyckas utfärdas en token och patienten får en bekräftelse på inloggningen.
 
-För varje viktigt dataflöde ska vi försöka identifiera:
+Flödet passerar gränsen mellan patientens externa enhet och MediNovas tjänster. Portalen behöver också kunna kontrollera att svaret från identitetstjänsten är giltigt. En lyckad inloggning ger inte automatiskt rätt att läsa alla patientuppgifter.
 
-- Vem eller vad som initierar flödet.
-- Vilken information som överförs.
-- Var informationen behandlas eller lagras.
-- Vilken identitet och behörighet som används.
-- Vilka trust boundaries som passeras.
-- Vilka externa beroenden som påverkar flödet.
+**Kvar att verifiera:** Hur MFA används och hur token skapas, verifieras, skyddas och används i MediNovas faktiska miljö. Vi behöver också veta vilka inloggningar som loggas. Se A-006, U-019 och U-020 i [A/E/U loggen](assumptions-evidence-unknowns.md).
 
-Patientens åtkomst till information via patientportalen och användarens inloggning i Microsoft 365 är möjliga flöden att undersöka. De faktiska tekniska detaljerna behöver dock bekräftas.
+#### Flöde 2 – Hämtning av laboratoriesvar
 
-Okända komponenter ska markeras som okända i diagrammet i stället för att fyllas i med antaganden.
+Den inloggade patienten begär sina laboratoriesvar i patientportalen. I lärarens modell kontrollerar Records API att patienten får läsa just de svar som begärs. Om åtkomsten tillåts hämtas svaren från Repository och skickas tillbaka via portalen för att visas för patienten. Autentisering visar vem patienten är, medan behörighetskontrollen avgör vilka svar personen får se.
 
-**Diagram (uppdaterat 2026-12-10):** MediNovas tillgångs- och systemdiagram (källa: lärarens diagram) visar tillgångarna A01–A16, flödena F1–F10 och zonerna Users (external), DMZ, Internal network, Management network och Organisation. Tillgångarna beskrivs i avsnitt 1.3 och trust boundaries i avsnitt 2.4. Vårt tidigare utkast finns kvar som historik i samma fil.
+Flödet passerar både den externa gränsen vid patientportalen och gränsen mellan portalen och de interna systemen. Identitetstjänsten och systemet som lagrar laboratoriesvaren är viktiga beroenden. Deras faktiska drift och eventuella externa leverantörer behöver bekräftas.
 
-Se diagrammet här: [Diagram.md](../Diagram-Medinova/Diagram.md)
+**Kvar att verifiera:** Hur kontrollen kopplar patientens identitet till rätt laboratoriesvar vid varje begäran, hur informationen skyddas på vägen och hur åtkomsten loggas. Kopplingen mellan Records API, Repository och MediNovas journalsystem är inte verifierad. Se A-005, U-001, U-005, U-019 och U-020 i A/E/U loggen.
 
 ### 2.4 Trust boundaries och externa beroenden
 
