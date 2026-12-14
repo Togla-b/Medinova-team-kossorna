@@ -1,74 +1,77 @@
 
-# Flöde 1 – Patientinloggning
+# Dataflöde 1 – Patientinloggning
 
 **Ansvarig:** Gabriel
-**Datum:** 2026-12-14
-**Underlag:** Data flows.pdf och Sophias tillgångsdiagram
 
-## 1. Hur fungerar flödet?
+### Var kontrolleras patientens identitet?
 
-Enligt lärarens dataflödesdiagram sker följande:
+I lärarens modell sker autentiseringen i identitetstjänsten (Identity Provider, A06). Den kontrollerar patientens inloggningsuppgifter mot användardatabasen.
 
-1. Patienten anger användarnamn och lösenord i patientportalen.
-2. Portalen skickar en begäran till identitetstjänsten.
-3. Identitetstjänsten kontrollerar uppgifterna mot användardatabasen.
-4. Databasen returnerar resultatet.
-5. Vid lyckad autentisering utfärdas en token.
-6. Portalen bekräftar att patienten är inloggad.
+Vid lyckad autentisering utfärdas en token och patienten får en inloggningsbekräftelse.
 
-## 2. Trust boundaries
+### Vilken trust boundary passeras vid inloggningen?
 
-- **External → Patientportal:** Patienten ansluter från en extern miljö som MediNova inte kontrollerar.
-- **Patientportal → Identitetstjänst:** Portalen behöver kunna lita på autentiseringssvaret. Den faktiska tekniska gränsen behöver verifieras.
+Gränsen mellan patientens externa enhet och MediNovas patientportal passeras.
 
-## 3. Evidence – Vad vet vi?
+Patientportalen kommunicerar även med identitetstjänsten. Portalen behöver kunna lita på autentiseringssvaret, men vi vet inte exakt hur kommunikationen skyddas.
 
-- Lärarens dataflödesdiagram visar hur patientinloggningen fungerar i modellen.
-- Identitetstjänsten verifierar uppgifterna mot användardatabasen.
-- En token utfärdas vid lyckad autentisering.
-- Sophias referensdiagram visar MFA och tokens i flöde F10.
+### Vad vet vi inte om autentiseringen?
 
-Detta är evidens för vad modellerna visar, inte bevis för MediNovas faktiska konfiguration.
+Vi vet inte exakt hur MediNova har konfigurerat autentiseringen. Vi vet exempelvis inte:
 
-## 4. Assumptions – Vad antar vi?
+- Om MFA används vid patientinloggning.
+- Vilken MFA-metod som används och var en eventuell MFA-nyckel lagras.
+- Hur inloggningstoken skyddas och verifieras.
+- Hur systemet skyddar mot stulna inloggningsuppgifter.
+- Om lyckade och misslyckade inloggningar loggas.
 
+## Övriga frågor från workshopdokumentet – Systemmodellen
+
+### Vem eller vad initierar flödet?
+
+Patienten initierar flödet genom att ange sina inloggningsuppgifter i patientportalen.
+
+### Vilken information förflyttas?
+
+Inloggningsuppgifter, autentiseringsbegäran, verifieringsresultat och en token förflyttas mellan komponenterna enligt lärarens modell.
+
+### Var behandlas eller lagras informationen?
+
+Identitetstjänsten kontrollerar inloggningsuppgifterna mot användardatabasen. Vi vet inte exakt hur eller var MediNova lagrar dessa uppgifter i sin faktiska miljö.
+
+### Vilken identitet och behörighet används?
+
+Patientens identitet verifieras genom autentiseringen. En lyckad inloggning innebär däremot inte automatiskt att patienten har rätt att läsa alla journaluppgifter.
+
+Behörighet till specifika patientuppgifter måste kontrolleras separat.
+
+### Vilken trust boundary passeras?
+
+Den externa gränsen mellan patientens enhet och patientportalen passeras. Kommunikationen mellan portalen och identitetstjänsten är också en viktig förtroendeövergång att undersöka.
+
+### Vilket externt beroende påverkar flödet?
+
+Identitetstjänsten är ett viktigt beroende. Om den blir otillgänglig kan patienter få problem med att logga in.
+
+Om identitetstjänsten driftas av en extern leverantör behöver även leverantörsberoendet undersökas.
+
+## Fakta, antaganden och informationsluckor
+
+**Fakta enligt lärarens modell:**
+- Inloggningsuppgifter kontrolleras av identitetstjänsten.
+- En token utfärdas efter lyckad autentisering.
+- MFA nämns i flöde F10 i Sophias referensdiagram.
+
+**Antaganden:**
 - MediNova kan använda AD/Entra ID som identitetstjänst (A-006).
 - MFA kan användas vid patientinloggning, men detta är inte bekräftat.
-- Portalen antas kunna verifiera att autentiseringssvaret är äkta.
 
-## 5. Unknowns – Vad behöver vi veta?
+**Informationsluckor:**
+- Hur MFA, tokenhantering och autentisering fungerar i MediNovas faktiska miljö (U-019).
+- Vilka inloggnings- och säkerhetsloggar som finns tillgängliga (U-020).
 
-1. Använder MediNova MFA vid patientinloggning?
-2. Vilken MFA-metod används och var lagras en eventuell MFA-nyckel?
-3. Hur skyddas och verifieras inloggningstoken?
-4. Hur skyddas kommunikationen mellan portalen och identitetstjänsten?
-5. Vilka loggar finns för lyckade och misslyckade inloggningar?
+## Slutsats
 
-**Befintliga A/E/U-kopplingar:** A-006, U-019 och U-020.
+Vi har tillräckligt med information för att följa patientinloggningen i modellen och använda flödet som underlag för STRIDE.
 
-## 6. Möjliga problem enligt lärarens frågor
-
-**Om någon stjäl patientens lösenord:**
-Angriparen kan försöka logga in som patienten. Vi vet inte om MFA eller andra skydd förhindrar detta.
-
-**Om någon utger sig för att vara identitetstjänsten:**
-Portalen kan riskera att acceptera ett falskt autentiseringssvar om kommunikationen och svaret inte verifieras.
-
-**Om autentiseringssvaret manipuleras:**
-En obehörig inloggning kan bli möjlig om systemet accepterar ett ändrat svar.
-
-**Om identitetstjänsten blir otillgänglig:**
-Patienter kan få problem att logga in.
-
-**Om någon försöker komma åt ett annat konto:**
-Det kan finnas risk för obehörig åtkomst om inloggningsuppgifter komprometteras eller säkerhetskontroller brister.
-
-## 7. Slutsats
-
-Vi har tillräcklig information för att förstå inloggningsflödet och använda det i STRIDE-analysen.
-
-Däremot vet vi ännu inte om MFA används, var en eventuell MFA-nyckel lagras eller hur token och autentiseringssvaret skyddas.
-
-Dessa informationsluckor behöver verifieras innan vi kan bedöma säkerheten i MediNovas faktiska inloggningslösning.
-___
-
+Vi behöver däremot verifiera hur autentiseringen, MFA och tokenhanteringen faktiskt fungerar innan vi kan bedöma säkerheten.
