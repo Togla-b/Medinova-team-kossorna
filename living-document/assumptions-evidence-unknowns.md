@@ -145,7 +145,7 @@ Att ett personalkonto har komprometterats bevisar inte att det tidigare meddelan
 | U-016 | Vilka säkerhetskontroller och övervakningsfunktioner finns i Microsoft 365? | E-009, E-010 | Hög | Begär säkerhetskonfiguration och granskningsloggar |
 | U-017 | Hur är den uppkopplade diagnostiska utrustningen ansluten och skyddad? | E-009 | Normal | Begär systemöversikt och dokumentation från IT-ansvarig |
 | U-018 | Vilken extern betalningsleverantör används och vilken information överförs? | E-009 | Normal | Identifiera betalningsleverantören och dataflödet |
-| U-019 | Hur fungerar dataflödet mellan patientportalen, identitetstjänsten och journalsystemet? | E-008, E-013 | Hög | Verifiera autentisering, auktorisering och dataöverföring |
+| U-019 | Hur fungerar dataflödet mellan patientportalen, identitetstjänsten och journalsystemet, inklusive MFA, tokenhantering och behörighetskontroll? | E-008, E-013 | Hög | Verifiera autentisering, auktorisering och dataöverföring |
 | U-020 | Vilka loggar finns tillgängliga för att utreda incidenten och hur länge sparas de? | E-010, E-011, E-012 | Hög | Kontrollera loggkällor, lagring och retention |
 | U-021 | Finns samtliga komponenter som visas i referensdiagrammet i MediNovas faktiska IT-miljö? | E-013, A-005 | Normal | Jämför diagrammet med faktisk system- och nätverksdokumentation |
 | U-022 | Vilka externa beroenden är verksamhetskritiska och vad händer om de blir otillgängliga? | E-004, E-007, E-009 | Normal | Kartlägg leverantörer, tjänster och beroenden |
