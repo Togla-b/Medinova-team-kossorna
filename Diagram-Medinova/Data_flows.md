@@ -75,3 +75,81 @@ Om identitetstjänsten driftas av en extern leverantör behöver även leverant�
 Vi har tillräckligt med information för att följa patientinloggningen i modellen och använda flödet som underlag för STRIDE.
 
 Vi behöver däremot verifiera hur autentiseringen, MFA och tokenhanteringen faktiskt fungerar innan vi kan bedöma säkerheten.
+
+# Dataflöde 2 – Hämtning av laboratoriesvar
+
+**Ansvarig:** Algot
+
+### Var kontrolleras patientens behörighet att se laboratoriesvaren?
+
+I lärarens modell sker behörighetskontrollen i Records API. Där kontrolleras om patienten har rätt att komma åt de efterfrågade laboratoriesvaren.
+
+Repository skickar tillbaka informationen efter att behörigheten har kontrollerats.
+
+### Vilken trust boundary passeras när portalen begär data från interna system?
+
+Gränsen mellan patientportalen och MediNovas interna system passeras.
+
+Portalen begär känslig patientinformation från interna system. Därför behöver kommunikationen och åtkomsten skyddas.
+
+### Vad vet vi inte om behörighetskontrollen?
+
+Vi vet inte exakt hur MediNova har konfigurerat behörighetskontrollen. Vi vet exempelvis inte:
+
+- Hur systemet kontrollerar att patienten bara får se sina egna laboratoriesvar.
+- Om behörigheten kontrolleras vid varje begäran.
+- Hur systemet förhindrar att någon ändrar vilken patients information som hämtas.
+- Om åtkomst till laboratoriesvaren loggas.
+
+## Övriga frågor från workshopdokumentet – Systemmodellen
+
+### Vem eller vad initierar flödet?
+
+Patienten initierar flödet genom att begära sina laboratoriesvar via patientportalen.
+
+### Vilken information förflyttas?
+
+En begäran om laboratoriesvar skickas från patientportalen till bakomliggande system. Laboratoriesvaren skickas sedan tillbaka till portalen för att visas för patienten.
+
+### Var behandlas eller lagras informationen?
+
+I lärarens modell hämtas laboratoriesvaren från Repository via Records API. MediNova har även ett molnbaserat journalsystem, men vi vet inte exakt hur dessa komponenter är kopplade i den faktiska miljön.
+
+### Vilken identitet och behörighet används?
+
+Patientens identitet verifieras genom autentiseringen. Därefter kontrollerar Records API om patienten har behörighet att se de efterfrågade laboratoriesvaren.
+
+En lyckad inloggning innebär alltså inte automatiskt att patienten har rätt att läsa alla patientuppgifter.
+
+### Vilken trust boundary passeras?
+
+En extern gräns passeras mellan patientens enhet och MediNovas patientportal. Ytterligare en förtroendegräns finns mellan patientportalen och de interna systemen där patientinformationen hämtas.
+
+### Vilket externt beroende påverkar flödet?
+
+Identitetstjänsten är ett viktigt beroende eftersom patienten behöver kunna autentiseras innan laboratoriesvaren kan hämtas.
+
+Om identitetstjänsten blir otillgänglig kan patienterna få problem med att logga in och därmed komma åt sina laboratoriesvar.
+
+## Fakta, antaganden och informationsluckor
+
+**Fakta enligt lärarens modell:**
+- Patienten initierar begäran via patientportalen.
+- Identitetstjänsten autentiserar patienten.
+- Records API kontrollerar behörigheten.
+- Repository skickar tillbaka informationen.
+
+**Antaganden:**
+- MediNovas molnbaserade journalsystem kan vara kopplat till motsvarande funktioner som Records API och Repository.
+- Patientens behörighet kan kontrolleras mot patientens identitet och den information som begärs, men den exakta lösningen är inte bekräftad.
+
+**Informationsluckor:**
+- Hur behörighetskontrollen fungerar i MediNovas faktiska miljö.
+- Hur patientportalen kommunicerar med journalsystemet och var patientinformationen lagras.
+- Hur åtkomst till laboratoriesvar loggas och följs upp.
+
+## Slutsats
+
+Vi har tillräckligt med information för att följa hämtningen av laboratoriesvar i lärarens modell och använda flödet som underlag för STRIDE.
+
+Vi behöver däremot verifiera hur behörighetskontrollen, kommunikationen mellan systemen och loggningen faktiskt fungerar innan vi kan bedöma säkerheten.
