@@ -1,6 +1,8 @@
 
 # Dataflöde 1 – Patientinloggning
 
+![Flöde 1 – Patientinloggning](flode1-patientinloggning.png)
+
 **Ansvarig:** Gabriel
 
 ### Var kontrolleras patientens identitet?
@@ -79,7 +81,7 @@ Vi behöver däremot verifiera hur autentiseringen, MFA och tokenhanteringen fak
 # Dataflöde 2 – Hämtning av laboratoriesvar
 
 **Ansvarig:** Algot
-
+![Flöde 2 – Hämtning av laboratoriesvar](flode2-laboratoriesvar.png)
 ### Var kontrolleras patientens behörighet att se laboratoriesvaren?
 
 I lärarens modell sker behörighetskontrollen i Records API. Där kontrolleras om patienten har rätt att komma åt de efterfrågade laboratoriesvaren.
