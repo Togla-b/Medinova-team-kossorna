@@ -116,7 +116,8 @@ Hoten är möjliga scenarier, inte bekräftade sårbarheter.
 |---|---|---|---|---|---|---|
 | Patient (F2.1) | Ej separat | Relevant: patient-ID ändras i begäran | Relevant: läsning svår att spåra | Relevant: annans svar visas | Ej separat | Ej separat |
 | Patientportal | Ej separat | Relevant: begäran ändras | Relevant: loggning okänd | Relevant: fel svar visas | Relevant: kan inte visa svar | Ej separat |
-| EHR (F2.2–F2.5) | Ej separat | Relevant: labbsvar ändras | Relevant: loggning okänd | Relevant: behörighet förutsätts (A-012) | Relevant: EHR otillgängligt | Ej separat |
+| EHR (F2.2–F2.5) | Ej separat | Relevant: labbsvar ändras | Relevant: loggning okänd | 
+Relevant: behörighet förutsätts enligt modellen, men är inte verifierad (U-019) | Relevant: EHR otillgängligt | Ej separat |
 | Datalager (F2.3–F2.4) | Ej separat | Relevant: lagrade svar ändras | Relevant: läsning ska spåras | Relevant: känslig data | Relevant: hämtning stoppas | Ej separat |
 | Överföring F2.5–F2.6 | Ej separat | Ej separat | Ej separat | Relevant: resultat avlyssnas (U-005) | Ej separat | Ej separat |
 
@@ -132,7 +133,7 @@ Varje hot utgår från lärarens "Questions for students" (Data flows.pdf) eller
 
 | ID | STRIDE | Hot → mål → väg → konsekvens | Grund |
 |---|---|---|---|
-| T-01 | S | Stulet lösenord → patientkonto → angripare loggar in som patienten → obehörig åtkomst | Lärarfråga 1; U-024 |
+| T-01 | S | Stulet lösenord → patientkonto → angripare loggar in som patienten → obehörig åtkomst | Lärarfråga 1; U-019 |
 | T-02 | T | Manipulerat eller förfalskat autentiseringssvar → inloggningsbeslut → portalen accepterar falskt svar → felaktigt godkänd inloggning | Lärarfråga 2–3; U-019 |
 | T-03 | D | Identitetstjänsten otillgänglig → inloggning → ingen kan autentiseras → patienter kommer inte in | Lärarfråga 4; A-011, U-022 |
 | T-07 | I | Exponerad token / sparad inloggning → patientidentitet → "kom ihåg mig"-data missbrukas → kontoåtkomst | Robert 16/12 |
@@ -142,9 +143,9 @@ Varje hot utgår från lärarens "Questions for students" (Data flows.pdf) eller
 
 | ID | STRIDE | Hot → mål → väg → konsekvens | Grund |
 |---|---|---|---|
-| T-04 | I | Ändrat patient-ID → annan patients labbsvar → behörighet kontrolleras inte per begäran → hälsodata exponeras | Lärarfråga 1 och 5; A-012, U-025 |
+| T-04 | I | Ändrat patient-ID → annan patients labbsvar → behörighet kontrolleras inte per begäran → hälsodata exponeras | Lärarfråga 1 och 5; U-019 |
 | T-05 | T | Ändrat labbsvar → resultatets riktighet → information ändras → felaktigt beslutsunderlag | Lärarfråga 2; U-005 |
-| T-06 | D | EHR otillgängligt → hämtning → EHR svarar inte → patient ser inte resultat | Lärarfråga 4; U-022, U-027 |
+| T-06 | D | EHR otillgängligt → hämtning → EHR svarar inte → patient ser inte resultat | Lärarfråga 4; U-022, U-021 |
 | T-09 | I | Avlyssnade resultat → labbsvar → överföring otillräckligt skyddad → obehörig läser | Lärarfråga 3; U-005 |
 | T-10 | R | Bristande åtkomstloggning → spårbarhet → läsning kan inte knytas till användare → utredning försvåras | U-020, A-007 |
 
@@ -177,24 +178,29 @@ Varje hot utgår från lärarens "Questions for students" (Data flows.pdf) eller
 | Skydd | Vad vi vet | Status |
 |---|---|---|
 | Autentisering | Användarnamn + lösenord via identitetstjänst (E-014) | Modell, ej verifierad |
-| MFA | Diagrammet anger MFA för F10, dataflödet inte (U-024) | Okänt |
+| MFA | Referensdiagrammet nämner MFA för F10, men användningen vid patientinloggning är inte verifierad (U-019) | Okänt |
 | "Kom ihåg mig" | Finns, cirka 60 dagar (Robert) | Funktion okänd |
-| Behörighetskontroll | Förutsätts i steg F2.5 (A-012); E-003 påstående | Ej verifierad |
+| Behörighetskontroll | Förutsätts i steg F2.5 enligt lärarens modell. E-003 är ett muntligt påstående. Den faktiska behörighetskontrollen är okänd (U-019). | Ej verifierad |
 | Loggning | A15/SIEM i referensdiagrammet (A-007) | Okänt |
 | Säker överföring | U-005 | Okänt |
 
 **Slutsats:** Vi kan inte påstå att kontrollerna saknas, bara att deras existens och effekt inte är verifierad.
 
 ---
+## Prioritering – Tre viktigaste hoten
 
-## Prioritering (preliminär, inte riskvärdering)
+Prioriteringen är preliminär och utgår från möjlig påverkan på patienterna och MediNovas verksamhet.
 
-| Flöde | Topp 3 | Motivering |
-|---|---|---|
-| 1 | T-01 (S), T-02 (T), T-03 (D) | Direkt kopplade till lärarens frågor och till kärnan i inloggningen. |
-| 2 | T-04 (I), T-05 (T), T-06 (D) | Direkt kopplade till lärarens frågor; T-04 rör känslig hälsodata. |
+| Prioritet | Hot-ID | Hot | Motivering |
+|---|---|---|---|
+| 1 | T-04 | Obehörig åtkomst till laboratoriesvar | Kan exponera känsliga patientuppgifter och är direkt relevant för behörighetskontrollen. |
+| 2 | T-01 | Inloggning med stulet lösenord | En angripare kan få obehörig åtkomst till en patients konto. |
+| 3 | T-05 | Manipulerade laboratoriesvar | Felaktiga laboratorieresultat kan påverka patientsäkerheten. |
 
-Redovisas i [threat-records.md](../threat-records/threat-records.md).
+De prioriterade hoten finns i [Threat Records](threat-records.md).
+
+En fullständig riskbedömning görs senare.
+
 
 ## Källor
 
