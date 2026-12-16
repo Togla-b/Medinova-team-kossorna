@@ -89,11 +89,11 @@ Hoten är möjliga scenarier, inte bekräftade sårbarheter.
 | Autentisering | Patienten är redan inloggad |
 | Auktorisation | Förutsätts i steg F2.5; var och hur är okänt |
 
-**Evidens:** E-008 (patientportal och molnbaserat EHR), E-014 (lärarens dataflöde), E-003 (klientrepresentanten uppgav att patienter bara kan se sina egna journaler, ej tekniskt verifierat).
+**Evidens:** E-008 (patientportal och molnbaserat EHR), E-003 (klientrepresentantens uppgift om journalåtkomst, ej tekniskt verifierad) samt lärarens Data flows.pdf.
 
-**Antaganden:** A-012 (begäran är behörighetskontrollerad innan EHR svarar), A-007 (central loggning finns).
+**Antaganden:** Vi antar att behörigheten kontrolleras innan laboratoriesvar lämnas ut, men detta är inte verifierat. A-007 (central loggning kan finnas).
 
-**Unknowns:** U-025 (hur binds patient-ID till inloggad patient?), U-001 (var lagras data?), U-005 (skydd vid överföring), U-020 (loggar), U-022 (kritiska beroenden), U-027 (var drivs EHR?).
+**Unknowns:** U-019 (behörighetskontroll och patientidentitet), U-001 (lagring och åtkomst), U-005 (skydd vid överföring), U-020 (loggning), U-021 (faktisk systemarkitektur), U-022 (kritiska beroenden).
 
 ---
 
