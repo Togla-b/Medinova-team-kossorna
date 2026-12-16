@@ -54,8 +54,10 @@ Hoten är möjliga scenarier, inte bekräftade sårbarheter.
 | Auktorisation | Ingår inte i inloggningsflödet |
 
 **Evidens:**
-- E-014: lärarens dataflöde credentials → autentiseringsbegäran → verifiering → token → bekräftelse.
-- Robert (IT, 16/12): det finns en "kom ihåg mig"-ruta som gäller i cirka 60 dagar. Vad den sparar är okänt.
+- Lärarens Data flows.pdf beskriver autentiseringsbegäran, verifiering och token.
+- E-014: Enligt MediNovas nätverkstekniker loggar patienter in med personnummer och lösenord. Patienten kan välja att spara personnumret på enheten i 60 dagar.
+- Hur personnumret lagras och skyddas är inte tekniskt verifierat.
+
 
 **Antaganden:** A-006 (AD/Entra ID som identitetstjänst), A-011 (Microsoft 365 levererar identitetstjänster enligt avtal).
 
