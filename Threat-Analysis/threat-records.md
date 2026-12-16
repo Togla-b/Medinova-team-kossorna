@@ -20,10 +20,10 @@
 | Component or data flow | Patient (A01) → Patientportal (A04) → Identitetstjänst (A06). Steg 1–5. |
 | STRIDE category | |
 | Threat scenario | En angripare som har fått tag på en patients lösenord loggar in i patientportalen som patienten. |
-| Attack path or prerequisite | Angriparen har patientens användarnamn och lösenord. Inloggningen kräver enligt dataflödet bara dessa uppgifter. |
+| Attack path or prerequisite | Angriparen behöver patientens inloggningsuppgifter och måste ta sig förbi eventuella extra säkerhetskontroller. Vi vet inte om MFA används. |
 | Potential consequence | C: patientens uppgifter i portalen exponeras. Patient: integritetsintrång. Verksamhet: incidentutredning och förlorat förtroende. |
 | Proposed control | |
-| Assumptions and unknowns | Okänt om MFA används (U-024). Okänt vad "kom ihåg mig"-rutan (cirka 60 dagar, Robert 16/12) sparar. E-014, U-019. |
+| Assumptions and unknowns | Vi vet inte om MFA används (U-019). Enligt E-014 kan patientens personnummer sparas på enheten i 60 dagar, men vi vet inte hur det lagras och skyddas. |
 
 ### T-02 – Manipulerat eller förfalskat autentiseringssvar
 
@@ -36,7 +36,7 @@
 | Attack path or prerequisite | Angriparen måste kunna påverka kommunikationen mellan portalen och identitetstjänsten, och portalen får inte verifiera svaret ordentligt. |
 | Potential consequence | C: obehörig åtkomst till patientkonton. I: inloggningsbeslutet blir felaktigt. Verksamhet: förlorad tillit till inloggningen. |
 | Proposed control | |
-| Assumptions and unknowns | Okänt hur svar och token verifieras och hur kommunikationen skyddas (U-019, U-005). Okänt om inloggningen går via portalen eller direkt till A06 (U-026). |
+| Assumptions and unknowns | Vi vet inte hur autentiseringssvar och token kontrolleras eller hur kommunikationen skyddas (U-019, U-005). Det är också okänt hur den faktiska inloggningen går mellan portalen och identitetstjänsten (U-019). |
 
 ### T-03 – Identitetstjänsten otillgänglig
 
@@ -66,7 +66,7 @@
 | Attack path or prerequisite | Patienten har ett giltigt konto. Patient-ID i begäran kan påverkas, och behörigheten kontrolleras inte mot den inloggade patienten vid varje begäran. |
 | Potential consequence | C: känsliga hälsouppgifter exponeras. Patient: allvarligt integritetsintrång. Verksamhet: möjlig personuppgiftsincident. |
 | Proposed control | |
-| Assumptions and unknowns | Dataflödet förutsätter att begäran är behörig (A-012). Klientrepresentanten säger att patienter bara ser sina egna journaler (E-003), ej tekniskt verifierat. Okänt hur patient-ID binds till inloggningen (U-025). |
+| Assumptions and unknowns | Enligt lärarens modell ska begäran vara behörig innan laboratoriesvar lämnas ut. Klientrepresentanten uppger att patienter bara kan se sina egna journaler (E-003), men detta är inte tekniskt verifierat. Vi vet inte hur systemet kontrollerar att rätt patient får rätt laboratoriesvar (U-019). |
 
 ### T-05 – Ändrade laboratoriesvar
 
@@ -92,8 +92,22 @@
 | Attack path or prerequisite | EHR eller dess molnleverantör slutar svara, genom angrepp eller driftfel. |
 | Potential consequence | A: laboratoriesvar kan inte hämtas. Patient: fördröjd information. Verksamhet: störningar och manuella rutiner. |
 | Proposed control | |
-| Assumptions and unknowns | EHR är molnbaserat enligt E-008 men visas internt i diagrammet (U-027). Okänt vilka reservrutiner som finns (U-022). |
+| Assumptions and unknowns | Enligt E-008 är journalsystemet molnbaserat, men vi vet inte exakt hur det är uppbyggt (U-021). Vi vet inte heller vilka reservrutiner som finns om systemet blir otillgängligt (U-022). |
 
 ---
+
+## Peer review
+
+**Status:** Väntar på granskning.
+
+**Prioriterade hot:** T-01, T-04 och T-05.
+
+**Granskare:** Ej tilldelad.
+
+**Kommentarer:** Kompletteras efter granskning.
+
+**Åtgärder:** Kompletteras efter granskning.
+
+
 
 **AI-användning:** AI har strukturerat posterna utifrån lärarens underlag och gruppens A/E/U-logg. Innehållet är inte tekniskt verifierat och granskas av Team Kossorna.
