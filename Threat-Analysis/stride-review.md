@@ -61,7 +61,8 @@ Hoten är möjliga scenarier, inte bekräftade sårbarheter.
 
 **Antaganden:** A-006 (AD/Entra ID som identitetstjänst), A-011 (Microsoft 365 levererar identitetstjänster enligt avtal).
 
-**Unknowns:** U-019 (flödet portal–identitetstjänst), U-024 (MFA vid patientinloggning?), U-026 (direkt till A06 eller via portalen?), U-020 (loggar), U-005 (skydd vid överföring). Nytt: vad sparar "kom ihåg mig"-rutan och hur skyddas det?
+**Unknowns:** U-019 (autentisering, MFA och tokenhantering), U-020 (loggning), U-005 (skydd vid överföring). Det är fortfarande okänt hur personnumret lagras, skyddas och hanteras efter 60 dagar.
+
 
 ### Flöde 2 – Laboratoriesvar
 
