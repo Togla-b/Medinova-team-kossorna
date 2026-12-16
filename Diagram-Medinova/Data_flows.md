@@ -2,7 +2,7 @@
 # Dataflöde 1 – Patientinloggning
 
 
-![Flöde 1 – Patientinloggning](../Bilder/flode1.png)
+[Flöde 1 – Patientinloggning](../Bilder/flode1.png)
 
 **Ansvarig:** Gabriel
 
@@ -83,7 +83,7 @@ Vi behöver däremot verifiera hur autentiseringen, MFA och tokenhanteringen fak
 
 **Ansvarig:** Algot
 
-![Flöde 2 – Hämtning av laboratoriesvar](../Bilder/flode2.png)
+[Flöde 2 – Hämtning av laboratoriesvar](../Bilder/flode2.png)
 
 ### Var kontrolleras patientens behörighet att se laboratoriesvaren?
 
