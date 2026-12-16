@@ -3,7 +3,7 @@
 **Kurs:** ITSX26 – Kurs 3 · **Team:** Kossorna · **Datum:** 2026-12-16
 **Status:** Preliminär analys för gruppgranskning
 **Flöde 1:** Gabriel – Patientinloggning · **Flöde 2:** Algot – Laboratoriesvar
-**Threat records:** [threat-records.md](../threat-records/threat-records.md)
+**Threat records:** [Threat Records](threat-records.md)
 
 ## Syfte och avgränsning
 
