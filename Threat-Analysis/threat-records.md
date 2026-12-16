@@ -1,7 +1,8 @@
 # MediNova – Threat Records (peer review)
 
 **Team:** Kossorna · **Datum:** 2026-12-16 · **Status:** Preliminär, för granskning
-**Underlag:** Data flows.pdf, Threat record template, gruppens A/E/U-logg, [stride-review.md](../stride-review/stride-review.md)
+**Underlag:** Data flows.pdf, Threat record template, gruppens A/E/U-logg, [STRIDE-review](stride-review.md)
+
 
 **Till granskande grupp:** Enligt mallen fyller vi i scenarierna men lämnar *STRIDE category* och *Proposed control* tomma. Bedöm gärna dessa själva.
 
