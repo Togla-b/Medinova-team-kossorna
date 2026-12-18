@@ -2,7 +2,7 @@
 
 **Kurs:** ITSX26 · Kurs 3 – Grundläggande IT-säkerhet och Threat Modelling  
 **Grupp:** Team Kossorna  
-**Datum:** 2026-12-10  
+**Datum:** 2026-12-18  
 **Status:** Utkast – Preparation I, uppdaterat efter workshop  
 **Ägare/granskare:** Bestäms av gruppen
 
@@ -264,7 +264,7 @@ Vi har gjort en [preliminär STRIDE-analys](../Threat-Analysis/medinova-stride-h
 
 ## 6. Risk Register
 
-Första utkastet till riskregistret innehåller fyra risker. De handlar om kapade medarbetar- och patientkonton, bristande loggning och risken att en patient kommer åt en annan patients uppgifter.
+Första utkastet till [riskregistret](../risk/Risk-register-v1.md) innehåller fyra risker. De handlar om kapade medarbetar- och patientkonton, bristande loggning och risken att en patient kommer åt en annan patients uppgifter.
 
 Nästa steg är att föreslå en ansvarig roll för varje risk och stämma av ansvarsfördelningen med MediNova.
 
