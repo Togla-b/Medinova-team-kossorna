@@ -254,23 +254,19 @@ Dokumentera eventuella ytterligare svar i efterhand med källa. För in kvarstå
 
 ## 4. Assumptions, Evidence & Unknowns (A/E/U)
 
-Vi dokumenterar fakta, antaganden och informationsluckor i vår separata A/E/U-logg.
+Vi samlar antaganden, underlag och öppna frågor i [A/E/U-loggen](assumptions-evidence-unknowns.md).
 
-Loggen innehåller källor, verifieringsbehov, prioriteringar och nästa steg.
-
-Se vår A/E/U-logg.
-
-Loggen uppdateras när vi får ny information från MediNova.
-
-Viktiga förändringar och slutsatser förs sedan in i Living Document.
+Från veckans arbete behöver vi följa upp vilka behörigheter medarbetare har till patientuppgifter, hur patienternas inloggning skyddas och vilka händelser som loggas. Öppna frågor från regelverksmatrisen förs in i samma logg.
 
 ## 5. Threat Analysis
 
-Ej påbörjad – Preparation II.
+Vi har gjort en [preliminär STRIDE-analys](../Threat-Analysis/medinova-stride-hotidentifiering.md) av patientinloggningen och hämtningen av laboratoriesvar. Vi behöver fortfarande verifiera hur MediNova kontrollerar att en patient bara kan se sina egna uppgifter.
 
 ## 6. Risk Register
 
-Ej påbörjat – Preparation II.
+Första utkastet till riskregistret innehåller fyra risker. De handlar om kapade medarbetar- och patientkonton, bristande loggning och risken att en patient kommer åt en annan patients uppgifter.
+
+Nästa steg är att föreslå en ansvarig roll för varje risk och stämma av ansvarsfördelningen med MediNova.
 
 ## 7. Incident Investigation
 
@@ -308,7 +304,9 @@ Ej påbörjad – senare kursfas.
 
 ## 12. Regulatory Assessment
 
-Ej genomförd. Det allmänna klientuttalandet om lagar fastställer inte vilka regelverk som faktiskt omfattar MediNova. Detta måste undersökas utifrån relevanta rättskällor.
+Vi har gjort en [preliminär bedömning av vilka regelverk och standarder som kan vara relevanta](../Compliance/applicability-matrix.md) för MediNova. Matrisen visar vilken information vi har och vad vi behöver kontrollera vidare.
+
+Vi behöver bland annat ta reda på om kortdata hanteras i MediNovas egna system och vem som ansvarar för incidentrapportering.
 
 ## 13. Improvement Plan
 
