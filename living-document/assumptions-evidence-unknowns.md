@@ -2,7 +2,7 @@
 
 **Kurs:** ITSX26 – Kurs 3  
 **Grupp:** Team Kossorna  
-**Datum:** 2026-12-10  
+**Datum:** 2026-12-19  
 **Status:** Utkast – Preparation I, uppdaterad efter workshop  
 **Ägare:** Tilldelas av gruppen  
 **Granskare:** Tilldelas av gruppen
@@ -30,7 +30,7 @@ Klientens muntliga uppgifter är evidens för vad som har sagts, men inte automa
 | E-003 | Klientrepresentanten uppgav att patienter endast kan se sina egna journaler. | Klientmöte 2026-12-07, CS-002 | Medel för uttalandet, ej tekniskt verifierat | Kontrollera behörigheterna |
 | E-004 | Klientrepresentanten nämnde Microsoft och en aktör från offentlig sektor som leverantörer. | Klientmöte 2026-12-07, CS-003–004 | Medel för uttalandet, detaljer okända | Identifiera leverantörerna |
 | E-005 | Personalen har använt gratisversioner av GenAI-verktyg (t.ex. ChatGPT) i cirka 3 år, okontrollerat. | Klientrepresentant, workshop 2026-12-09 | Medel för uttalandet | Kartlägg omfattning och användning |
-| E-006 | Personal har fått ett meddelande som uppmanade dem att skicka något till sin chef. Personalen var osäker på om de skulle lyda. | Klientrepresentant, workshop 2026-12-09 | Medel för uttalandet | Ta reda på meddelandets innehåll |
+| E-006 | Personal har fått ett meddelande som uppmanade dem att skicka något till sin chef. Personalen var osäker på om de skulle göra det. | Klientrepresentant, workshop 2026-12-09 | Medel för uttalandet | Ta reda på meddelandets innehåll |
 | E-007 | MediNova är verksamma i Skåne, Västra Götaland och södra Stockholm, syns på 1177 och är kopplade till Försäkringskassan. | Klientrepresentant, workshop 2026-12-09 | Medel för uttalandet | Kartlägg externa beroenden |
 | E-008 | MediNova använder en patientportal och ett molnbaserat elektroniskt journalsystem (EHR). | MediNova Card | Hög för uppgifterna i underlaget | Kartlägg systemen och deras beroenden |
 | E-009 | MediNova använder Microsoft 365 och har uppkopplad diagnostisk utrustning, kortbetalningar och en outsourcad IT-leverantör. | MediNova Card | Hög för uppgifterna i underlaget | Kartlägg externa beroenden och dataflöden |
@@ -39,6 +39,7 @@ Klientens muntliga uppgifter är evidens för vad som har sagts, men inte automa
 | E-012 | Det finns misstanke om att angriparen kan ha fått åtkomst till patientdokument. Omfattningen av eventuell exponering är initialt okänd. | MediNova Card – Incident | Hög för att misstanken anges i scenariot, åtkomsten är inte verifierad | Undersök åtkomst och eventuell dataexponering |
 | E-013 | Ett referensdiagram beskriver exempel på MediNovas tillgångar, dataflöden och trust boundaries för STRIDE-analys. | Asset Diagram – for STRIDE Analysis | Hög för diagrammets innehåll, ej verifierad faktisk arkitektur | Jämför diagrammet med faktisk systemmiljö |
 | E-014 | Enligt MediNovas nätverkstekniker loggar patienter in med personnummer och lösenord. Patienten kan välja att spara personnumret på sin enhet i 30 dagar och behöver då bara ange lösenordet vid efterföljande inloggningar. | Muntligt besked från MediNovas nätverkstekniker, 2026-12-16 | Hög för att uppgiften lämnats, teknisk implementation ej verifierad | Undersök hur personnumret lagras, skyddas och raderas efter 30 dagar samt om MFA används |
+| E-015 | MediNova har en liten egen IT-avdelning, en central identitetstjänst och extern IT-support. Omsättning och certifieringar är okända, och det är inte känt om MediNova är utpekad som kritisk entitet. | Workshop 4 – MediNova Fact Sheet | Hög för uppgifterna i underlaget | Använd i applicability matrix och följ upp U-026 och U-028 |
 
 ### Förtydligande om systemdiagrammet
 
@@ -97,6 +98,8 @@ Diagrammet visar även tre typer av trust boundaries: extern miljö, internt nä
 | A-009 | IT-leverantören har åtkomst till backup via F4. | Diagrammet (F4, A13) | Låg | Leverantörens åtkomst underskattas | Begär behörighetsbeskrivning för backup |
 | A-010 | Interna roller och behörigheter är korrekt tilldelade. | Ingen evidens | Låg | Felaktig åtkomst mellan roller missas | Granska behörighetsmatris och rollfördelning |
 | A-011 | Microsoft 365 levererar identitetstjänster enligt avtal/SLA. | E-009 | Låg | Felaktig bild av tillgänglighet och ansvar | Begär avtal och SLA |
+| A-012 | Vissa medarbetarkonton har behörighet till känsliga patientuppgifter. | Risk-register-v1.md, Risk 1 | Medel | Risken med ett kapat medarbetarkonto bedöms fel | Begär behörighetsbeskrivning per roll |
+| A-013 | Patientens behörighet kontrolleras innan laboratoriesvar lämnas ut. | Lärarens modell (Data_flows.md), E-003 | Låg | En patient kan se en annan patients uppgifter | Testa behörighetskontrollen i portalen och journalsystemet |
 
 **Status:** Samtliga antaganden är öppna och behöver verifieras.
 
@@ -151,6 +154,14 @@ Att ett personalkonto har komprometterats bevisar inte att det tidigare meddelan
 | U-021 | Finns samtliga komponenter som visas i referensdiagrammet i MediNovas faktiska IT-miljö? | E-013, A-005 | Normal | Jämför diagrammet med faktisk system- och nätverksdokumentation |
 | U-022 | Vilka externa beroenden är verksamhetskritiska och vad händer om de blir otillgängliga? | E-004, E-007, E-009 | Normal | Kartlägg leverantörer, tjänster och beroenden |
 | U-023 | Vilken data kan IT-leverantören se eller ändra vid privilegierad åtkomst? | A-002, U-004 | Hög | Begär behörighetsbeskrivning och loggar över leverantörsåtkomst |
+| U-024 | Vem övervakar loggarna i SIEM (A15), MediNova eller IT-leverantören? | F7, A-007, Trust-boundaries.md | Normal | Fråga IT-ansvarig vem som tittar på loggarna |
+| U-025 | Vem administrerar nyckelhanteringen (A14) och har leverantören åtkomst till nycklarna? | F9, A-002, Trust-boundaries.md | Hög | Begär beskrivning av nyckelhanteringen och vilka som har åtkomst |
+| U-026 | Är MediNova utpekad som kritisk entitet enligt CER? | E-015, applicability-matrix.md | Normal | Fråga MediNova |
+| U-027 | Rör kortdata MediNovas egna system, eller bara betalleverantörens? | U-018, applicability-matrix.md | Normal | Fråga om betalflödet och läs avtalet |
+| U-028 | Har MediNova någon ISO 27001-certifiering eller annan certifiering? | E-015, applicability-matrix.md | Normal | Fråga MediNova |
+| U-029 | Vem hos MediNova ansvarar för incidentrapportering enligt NIS2 och GDPR? | U-006, applicability-matrix.md | Hög | Fråga säkerhetsansvarig |
+| U-030 | Stämmer uppgiften att en patient har kunnat se en annan patients uppgifter? Vem sa det, när hände det och hur många berörs? | E-003, A-013, Risk-register-v1.md (Risk 4) | Hög | Ta reda på vem i gruppen som fick uppgiften och fråga MediNova |
+| U-031 | Finns biträdesavtal med IT-leverantören, Microsoft och andra som hanterar patientdata? | U-004, GDPR | Normal | Begär avtalen |
 
 **Status:** Samtliga informationsluckor är öppna.
 
@@ -224,3 +235,4 @@ Systemmodellen och dataflödesdiagrammet ska också hållas uppdaterade så att 
 | 2026-12-07 | Ursprunglig A/E/U-logg skapad. |
 | 2026-12-10 | Nya uppgifter från MediNova Card, STRIDE Asset Diagram och workshopmaterialet införda. Nya incidentrelaterade informationsluckor tillagda. Befintliga poster och ID:n bevarade. |
 | 2026-12-11 | Trust boundaries utifrån diagrammet: A-008–A-011 och U-023 tillagda. Befintliga poster och ID:n bevarade. |
+| 2026-12-19 | Genomgång vecka 2: E-015, A-012–A-013 och U-024–U-031 tillagda utifrån trust boundaries, applicability matrix, riskregistret och Fact Sheet. Befintliga poster och ID:n bevarade. |
