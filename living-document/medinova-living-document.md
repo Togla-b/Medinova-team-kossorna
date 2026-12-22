@@ -258,9 +258,23 @@ Vi samlar antaganden, underlag och öppna frågor i [A/E/U-loggen](assumptions-e
 
 Från veckans arbete behöver vi följa upp vilka behörigheter medarbetare har till patientuppgifter, hur patienternas inloggning skyddas och vilka händelser som loggas. Öppna frågor från regelverksmatrisen förs in i samma logg.
 
+
 ## 5. Threat Analysis
 
-Vi har gjort en [preliminär STRIDE-analys](../Threat-Analysis/medinova-stride-hotidentifiering.md) av patientinloggningen och hämtningen av laboratoriesvar. Vi behöver fortfarande verifiera hur MediNova kontrollerar att en patient bara kan se sina egna uppgifter.
+Vi har sammanställt [Threat Model v1.1](../Threat-Analysis/threat-model-v1.1.md) utifrån vår STRIDE-analys och systemmodellen.
+
+Vi har prioriterat tre hot:
+
+- **F2-I – Information Disclosure:** En patient kan få tillgång till en annan patients laboratoriesvar.
+- **F1-S – Spoofing:** En angripare försöker logga in med stulna patientuppgifter.
+- **F2-R – Repudiation:** Bristande loggning kan göra det svårt att spåra åtkomst till patientuppgifter.
+
+Hoten innehåller möjliga attackvägar, förutsättningar, konsekvenser och föreslagna säkerhetsåtgärder.
+
+Analysen är preliminär eftersom MediNovas faktiska säkerhetskontroller ännu inte är verifierade. Extern peer review inväntas.
+
+Se även vår [Christmas Threat Challenge](../Threat-Analysis/christmas-threat-challenge.md).
+
 
 ## 6. Risk Register
 
