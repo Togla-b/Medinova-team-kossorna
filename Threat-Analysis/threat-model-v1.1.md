@@ -258,5 +258,3 @@ Ingen extern feedback har hittats på i denna version.
 
 ---
 
-
-Arbetet är färdigställt som ett preliminärt underlag för Checkpoint A, men behöver gruppgranskas innan det betraktas som godkänt.
