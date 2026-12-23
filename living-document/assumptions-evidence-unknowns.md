@@ -100,6 +100,7 @@ Diagrammet visar även tre typer av trust boundaries: extern miljö, internt nä
 | A-011 | Microsoft 365 levererar identitetstjänster enligt avtal/SLA. | E-009 | Låg | Felaktig bild av tillgänglighet och ansvar | Begär avtal och SLA |
 | A-012 | Vissa medarbetarkonton har behörighet till känsliga patientuppgifter. | Risk-register-v1.md, Risk 1 | Medel | Risken med ett kapat medarbetarkonto bedöms fel | Begär behörighetsbeskrivning per roll |
 | A-013 | Patientens behörighet kontrolleras innan laboratoriesvar lämnas ut. | Lärarens modell (Data_flows.md), E-003 | Låg | En patient kan se en annan patients uppgifter | Testa behörighetskontrollen i portalen och journalsystemet |
+| A-014 | MediNova tillverkar, importerar eller distribuerar inte produkter med digitala delar. | Fact Sheet nämner ingen sådan verksamhet | Låg | CRA kan gälla MediNova direkt | Fråga MediNova |
 
 **Status:** Samtliga antaganden är öppna och behöver verifieras.
 
@@ -162,6 +163,7 @@ Att ett personalkonto har komprometterats bevisar inte att det tidigare meddelan
 | U-029 | Vem hos MediNova ansvarar för incidentrapportering enligt NIS2 och GDPR? | U-006, applicability-matrix.md | Hög | Fråga säkerhetsansvarig |
 | U-030 | Stämmer uppgiften att en patient har kunnat se en annan patients uppgifter? Vem sa det, när hände det och hur många berörs? | E-003, A-013, Risk-register-v1.md (Risk 4) | Hög | Ta reda på vem i gruppen som fick uppgiften och fråga MediNova |
 | U-031 | Finns biträdesavtal med IT-leverantören, Microsoft och andra som hanterar patientdata? | U-004, GDPR | Normal | Begär avtalen |
+| U-032 | Hur många årsarbetskrafter har MediNova, vilken omsättning och balansomslutning, och kan en störning ha betydande påverkan på liv och hälsa? | E-015, applicability-matrix.md | Normal | Fråga MediNova |
 
 **Status:** Samtliga informationsluckor är öppna.
 
@@ -236,3 +238,4 @@ Systemmodellen och dataflödesdiagrammet ska också hållas uppdaterade så att 
 | 2026-12-10 | Nya uppgifter från MediNova Card, STRIDE Asset Diagram och workshopmaterialet införda. Nya incidentrelaterade informationsluckor tillagda. Befintliga poster och ID:n bevarade. |
 | 2026-12-11 | Trust boundaries utifrån diagrammet: A-008–A-011 och U-023 tillagda. Befintliga poster och ID:n bevarade. |
 | 2026-12-19 | Genomgång vecka 2: E-015, A-012–A-013 och U-024–U-031 tillagda utifrån trust boundaries, applicability matrix, riskregistret och Fact Sheet. Befintliga poster och ID:n bevarade. |
+| 2026-12-23 | Sprint B, applicability matrix: A-014 och U-032 tillagda. Befintliga poster och ID:n bevarade. |
