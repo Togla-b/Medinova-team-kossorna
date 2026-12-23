@@ -1,4 +1,4 @@
-# MediNova – Risk Register v1
+** MediNova – Risk Register v1
 
 **Projekt:** MediNova Vård AB  
 **Grupp:** Team Kossorna  
@@ -106,4 +106,4 @@ Följande frågor behöver klargöras med läraren innan vi kan fastställa ansv
 - Vilka behörigheter olika medarbetarroller har till patientuppgifter.
 - Vilka inloggningsskydd som används för medarbetare och patienter.
 - Hur loggning och övervakning fungerar i MediNovas system.
-- Orsaken och omfattningen bakom den bekräftade obehöriga åtkomsten via patientportalen.
+- Orsaken och omfattningen bakom den bekräftade obehöriga åtkomsten via patientportalen.**
