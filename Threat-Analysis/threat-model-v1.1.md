@@ -161,7 +161,10 @@ MediNova kan få svårt att upptäcka och utreda obehörig åtkomst samt identif
 Lärarens referensdiagram innehåller loggning och övervakning (A15), men detta bekräftar inte hur loggningen fungerar i MediNovas faktiska miljö.
 
 **Assumption:**  
-Befintlig loggning kan vara otillräcklig, men detta har inte verifierats (A-007).
+A-007 innebär att vi antar att MediNova kan ha central loggning.
+
+F2-R handlar om risken att loggningen ändå inte innehåller tillräcklig information för att spåra åtkomst till laboratoriesvar. Att en logglösning finns betyder inte automatiskt att alla relevanta händelser loggas.
+
 
 **Unknown:**
 
@@ -216,7 +219,7 @@ Det hotet behålls i STRIDE-analysen men ingår inte bland våra tre prioriterad
 | Systemkomponenter | A01, A04, A06, A08 och A09 används enligt systemmodellen. |
 | Loggning | A15 finns i referensdiagrammet, men är inte verifierad i verkligheten. |
 | Trust boundaries | Extern gräns vid patientportalen och intern gräns mot journalsystemet. |
-| Records API | Används i workshopmodellen; faktisk implementation är okänd. |
+| Behörighetskontroll i Flöde 2 | Behörighet förutsätts innan laboratoriesvar lämnas ut, men kontrollens tekniska placering och funktion är inte verifierad. |
 | Sparat personnummer | Bekräftat 60 dagar enligt E-014. |
 | Behörighetskontroll | Faktisk implementation är inte verifierad. |
 | Åtkomstloggning | Funktion och omfattning är fortfarande okända. |
