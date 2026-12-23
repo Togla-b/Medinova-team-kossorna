@@ -252,19 +252,15 @@ Följande förbättringar har identifierats:
 3. Använd den bekräftade uppgiften om 60 dagar konsekvent i dokumentationen.
 4. Säkerställ att hoten kopplas till rätt systemkomponenter och A/E/U-poster.
 
+
 ### Extern peer review
 
 Team Kossorna har ännu inte fått någon kamratgranskning från en annan grupp.
 
+Vi har kontaktat läraren angående detta och inväntar besked.
+
 **Status:** Väntar på extern peer review.
 
-När feedback kommer ska varje kommentar dokumenteras med:
+När feedback kommer dokumenterar vi kommentarerna och våra beslut enligt Accept, Reject eller Revise.
 
-- Accept – Vi accepterar förslaget.
-- Reject – Vi avvisar förslaget med motivering.
-- Revise – Vi ändrar eller förbättrar arbetet.
-
-Ingen extern feedback har hittats på i denna version.
-
----
 
