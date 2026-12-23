@@ -1,4 +1,4 @@
-** MediNova – Risk Register v1
+** # MediNova – Risk Register v1 **
 
 **Projekt:** MediNova Vård AB  
 **Grupp:** Team Kossorna  
