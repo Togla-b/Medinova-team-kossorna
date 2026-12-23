@@ -32,7 +32,7 @@ Patienten loggar in via MediNovas patientportal.
 
 **Känd information:**
 Enligt MediNovas nätverkstekniker kan personnumret sparas
-på enheten i 30 dagar.
+på enheten i 60 dagar.
 
 **Informationsluckor:**
 - Används MFA?
@@ -219,7 +219,7 @@ hur de granskas.
 ### Flöde 1
 
 1. Använder patienter MFA vid inloggning?
-2. Hur sparas personnumret i 30 dagar?
+2. Hur sparas personnumret i 60 dagar?
 3. Hur skyddas och verifieras autentiseringstoken?
 4. Loggas lyckade och misslyckade inloggningsförsök?
 5. Vad händer om identitetstjänsten blir otillgänglig?
