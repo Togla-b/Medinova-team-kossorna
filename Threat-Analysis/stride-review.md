@@ -5,6 +5,10 @@
 **Flöde 1:** Gabriel – Patientinloggning · **Flöde 2:** Algot – Laboratoriesvar
 **Threat records:** [Threat Records](threat-records.md)
 
+> **Gäller nu (2026-12-23)**
+> - **Hot-ID:** T-01 till T-10 gäller bara i den här filen och i `threat-records.md`. I `medinova-stride-hotidentifiering.md` betyder samma nummer andra hot.
+> - **Prioritering:** Prioriteringen i den här filen är preliminär. Gruppens aktuella tre prioriterade hot finns i [Threat Model v1.1](threat-model-v1.1.md): F2-I (T-04), F1-S (T-01) och F2-R (T-10).
+
 ## Syfte och avgränsning
 
 Identifiera möjliga hot mot patientinloggning och hämtning av laboratoriesvar. Analysen omfattar enbart flöde 1 och 2 och följer arbetsgången i STRIDE.pdf:

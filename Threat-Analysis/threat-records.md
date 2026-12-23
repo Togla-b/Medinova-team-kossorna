@@ -3,6 +3,11 @@
 **Team:** Kossorna · **Datum:** 2026-12-16 · **Status:** Preliminär, för granskning
 **Underlag:** Data flows.pdf, Threat record template, gruppens A/E/U-logg, [STRIDE-review](stride-review.md)
 
+> **Läs detta först**
+> - **Tomma fält är avsiktliga.** *STRIDE category* och *Proposed control* lämnas tomma så att den granskande gruppen kan göra en egen bedömning.
+> - **Hot-ID:** Samma nummer som i `stride-review.md`, men inte samma som i `medinova-stride-hotidentifiering.md`.
+> - **Aktuell prioritering:** Se [Threat Model v1.1](threat-model-v1.1.md). T-10 beskrivs där som F2-R.
+
 
 **Till granskande grupp:** Enligt mallen fyller vi i scenarierna men lämnar *STRIDE category* och *Proposed control* tomma. Bedöm gärna dessa själva.
 
@@ -100,7 +105,7 @@
 
 **Status:** Väntar på granskning.
 
-**Prioriterade hot:** T-01, T-04 och T-05.
+**Prioriterade hot:** T-01, T-04 och T-10 (enligt Threat Model v1.1).
 
 **Granskare:** Ej tilldelad.
 
