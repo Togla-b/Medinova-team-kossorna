@@ -100,7 +100,7 @@ Diagrammet visar även tre typer av trust boundaries: extern miljö, internt nä
 | A-011 | Microsoft 365 levererar identitetstjänster enligt avtal/SLA. | E-009 | Låg | Felaktig bild av tillgänglighet och ansvar | Begär avtal och SLA |
 | A-012 | Vissa medarbetarkonton har behörighet till känsliga patientuppgifter. | Risk-register-v1.md, Risk 1 | Medel | Risken med ett kapat medarbetarkonto bedöms fel | Begär behörighetsbeskrivning per roll |
 | A-013 | Patientens behörighet kontrolleras innan laboratoriesvar lämnas ut. | Lärarens modell (Data_flows.md), E-003 | Låg | En patient kan se en annan patients uppgifter | Testa behörighetskontrollen i portalen och journalsystemet |
-| A-014 | MediNova tillverkar, importerar eller distribuerar inte produkter med digitala delar. | Fact Sheet nämner ingen sådan verksamhet | Medel | CRA kan gälla MediNova direkt | Fråga MediNova |
+| A-014 | MediNova tillverkar, importerar eller distribuerar inte produkter med digitala delar. | Fact Sheet nämner ingen sådan verksamhet | Låg | CRA kan gälla MediNova direkt | Fråga MediNova |
 
 **Status:** Samtliga antaganden är öppna och behöver verifieras.
 
