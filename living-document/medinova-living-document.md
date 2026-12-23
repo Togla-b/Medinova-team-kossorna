@@ -173,13 +173,16 @@ Flödet passerar gränsen mellan patientens externa enhet och MediNovas tjänste
 
 **Kvar att verifiera:** Hur MFA används och hur token skapas, verifieras, skyddas och används i MediNovas faktiska miljö. Vi behöver också veta vilka inloggningar som loggas. Se A-006, U-019 och U-020 i [A/E/U loggen](assumptions-evidence-unknowns.md).
 
+
 #### Flöde 2 – Hämtning av laboratoriesvar
 
-Den inloggade patienten begär sina laboratoriesvar i patientportalen. I lärarens modell kontrollerar Records API att patienten får läsa just de svar som begärs. Om åtkomsten tillåts hämtas svaren från Repository och skickas tillbaka via portalen för att visas för patienten. Autentisering visar vem patienten är, medan behörighetskontrollen avgör vilka svar personen får se.
+Den inloggade patienten begär sina laboratoriesvar via patientportalen (A04). I lärarens flöde skickas begäran till journalsystemet (A08), som hämtar information från patientdatalagret (A09). Resultatet skickas tillbaka till portalen om begäran är behörig.
 
-Flödet passerar både den externa gränsen vid patientportalen och gränsen mellan portalen och de interna systemen. Identitetstjänsten och systemet som lagrar laboratoriesvaren är viktiga beroenden. Deras faktiska drift och eventuella externa leverantörer behöver bekräftas.
+Flödet passerar gränsen mellan patientens externa enhet och patientportalen samt gränsen mellan portalen och de interna systemen.
 
-**Kvar att verifiera:** Hur kontrollen kopplar patientens identitet till rätt laboratoriesvar vid varje begäran, hur informationen skyddas på vägen och hur åtkomsten loggas. Kopplingen mellan Records API, Repository och MediNovas journalsystem är inte verifierad. Se A-005, U-001, U-005, U-019 och U-020 i A/E/U loggen.
+Vi antar att patientens behörighet kontrolleras innan laboratoriesvar lämnas ut (A-013), men vet inte var eller hur kontrollen genomförs.
+
+**Kvar att verifiera:** Hur patientens identitet kopplas till rätt laboratoriesvar, om behörighet kontrolleras vid varje begäran och hur åtkomsten loggas. Se U-019, U-020 och U-030 i A/E/U-loggen.
 
 ### 2.4 Trust boundaries och externa beroenden
 
