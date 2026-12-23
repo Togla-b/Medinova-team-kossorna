@@ -2,7 +2,7 @@
 
 **Kurs:** ITSX26 · Kurs 3 – Grundläggande IT-säkerhet och Threat Modelling  
 **Grupp:** Team Kossorna  
-**Datum:** 2026-12-10  
+**Datum:** 2026-12-18  
 **Status:** Utkast – Preparation I, uppdaterat efter workshop  
 **Ägare/granskare:** Bestäms av gruppen
 
@@ -173,13 +173,16 @@ Flödet passerar gränsen mellan patientens externa enhet och MediNovas tjänste
 
 **Kvar att verifiera:** Hur MFA används och hur token skapas, verifieras, skyddas och används i MediNovas faktiska miljö. Vi behöver också veta vilka inloggningar som loggas. Se A-006, U-019 och U-020 i [A/E/U loggen](assumptions-evidence-unknowns.md).
 
+
 #### Flöde 2 – Hämtning av laboratoriesvar
 
-Den inloggade patienten begär sina laboratoriesvar i patientportalen. I lärarens modell kontrollerar Records API att patienten får läsa just de svar som begärs. Om åtkomsten tillåts hämtas svaren från Repository och skickas tillbaka via portalen för att visas för patienten. Autentisering visar vem patienten är, medan behörighetskontrollen avgör vilka svar personen får se.
+Den inloggade patienten begär sina laboratoriesvar via patientportalen (A04). I lärarens flöde skickas begäran till journalsystemet (A08), som hämtar information från patientdatalagret (A09). Resultatet skickas tillbaka till portalen om begäran är behörig.
 
-Flödet passerar både den externa gränsen vid patientportalen och gränsen mellan portalen och de interna systemen. Identitetstjänsten och systemet som lagrar laboratoriesvaren är viktiga beroenden. Deras faktiska drift och eventuella externa leverantörer behöver bekräftas.
+Flödet passerar gränsen mellan patientens externa enhet och patientportalen samt gränsen mellan portalen och de interna systemen.
 
-**Kvar att verifiera:** Hur kontrollen kopplar patientens identitet till rätt laboratoriesvar vid varje begäran, hur informationen skyddas på vägen och hur åtkomsten loggas. Kopplingen mellan Records API, Repository och MediNovas journalsystem är inte verifierad. Se A-005, U-001, U-005, U-019 och U-020 i A/E/U loggen.
+Vi antar att patientens behörighet kontrolleras innan laboratoriesvar lämnas ut (A-013), men vet inte var eller hur kontrollen genomförs.
+
+**Kvar att verifiera:** Hur patientens identitet kopplas till rätt laboratoriesvar, om behörighet kontrolleras vid varje begäran och hur åtkomsten loggas. Se U-019, U-020 och U-030 i A/E/U-loggen.
 
 ### 2.4 Trust boundaries och externa beroenden
 
@@ -254,23 +257,33 @@ Dokumentera eventuella ytterligare svar i efterhand med källa. För in kvarstå
 
 ## 4. Assumptions, Evidence & Unknowns (A/E/U)
 
-Vi dokumenterar fakta, antaganden och informationsluckor i vår separata A/E/U-logg.
+Vi samlar antaganden, underlag och öppna frågor i [A/E/U-loggen](assumptions-evidence-unknowns.md).
 
-Loggen innehåller källor, verifieringsbehov, prioriteringar och nästa steg.
+Från veckans arbete behöver vi följa upp vilka behörigheter medarbetare har till patientuppgifter, hur patienternas inloggning skyddas och vilka händelser som loggas. Öppna frågor från regelverksmatrisen förs in i samma logg.
 
-Se vår A/E/U-logg.
-
-Loggen uppdateras när vi får ny information från MediNova.
-
-Viktiga förändringar och slutsatser förs sedan in i Living Document.
 
 ## 5. Threat Analysis
 
-Ej påbörjad – Preparation II.
+Vi har sammanställt [Threat Model v1.1](../Threat-Analysis/threat-model-v1.1.md) utifrån vår STRIDE-analys och systemmodellen.
+
+Vi har prioriterat tre hot:
+
+- **F2-I – Information Disclosure:** En patient kan få tillgång till en annan patients laboratoriesvar.
+- **F1-S – Spoofing:** En angripare försöker logga in med stulna patientuppgifter.
+- **F2-R – Repudiation:** Bristande loggning kan göra det svårt att spåra åtkomst till patientuppgifter.
+
+Hoten innehåller möjliga attackvägar, förutsättningar, konsekvenser och föreslagna säkerhetsåtgärder.
+
+Analysen är preliminär eftersom MediNovas faktiska säkerhetskontroller ännu inte är verifierade. Extern peer review inväntas.
+
+Se även vår [Christmas Threat Challenge](../Threat-Analysis/christmas-threat-challenge.md).
+
 
 ## 6. Risk Register
 
-Ej påbörjat – Preparation II.
+Första utkastet till [riskregistret](../risk/Risk-register-v1.md) innehåller fyra risker. De handlar om kapade medarbetar- och patientkonton, bristande loggning och risken att en patient kommer åt en annan patients uppgifter.
+
+Nästa steg är att föreslå en ansvarig roll för varje risk och stämma av ansvarsfördelningen med MediNova.
 
 ## 7. Incident Investigation
 
@@ -308,7 +321,9 @@ Ej påbörjad – senare kursfas.
 
 ## 12. Regulatory Assessment
 
-Ej genomförd. Det allmänna klientuttalandet om lagar fastställer inte vilka regelverk som faktiskt omfattar MediNova. Detta måste undersökas utifrån relevanta rättskällor.
+Vi har gjort en [preliminär bedömning av vilka regelverk och standarder som kan vara relevanta](../Compliance/applicability-matrix.md) för MediNova. Matrisen visar vilken information vi har och vad vi behöver kontrollera vidare.
+
+Vi behöver bland annat ta reda på om kortdata hanteras i MediNovas egna system och vem som ansvarar för incidentrapportering.
 
 ## 13. Improvement Plan
 
