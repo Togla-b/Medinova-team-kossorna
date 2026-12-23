@@ -1,5 +1,3 @@
-
-
 # MediNova AB – Risk Register
 
 **Kurs:** ITSX26 – Kurs 3  
@@ -7,8 +5,8 @@
 **Version:** 1.1  
 **Datum:** 2026-12-23  
 **Status:** Utkast – under arbete  
-**Ägare:** Tilldelas av gruppen  
-**Granskare:** Tilldelas av gruppen
+**Ägare:** Grupp 5 – Team Kossorna  
+**Granskare:** Inväntar granskning från annan grupp
 
 ## 1. Syfte
 
@@ -270,12 +268,5 @@ När åtgärder har genomförts ska deras funktion verifieras innan kvarvarande 
 
 | Version | Datum | Ändring |
 |---|---|---|
-| 1.0 | Tidigare version | Ursprunglig version av riskregistret. Originaltexten behöver läggas in här för att historiken ska återges korrekt. |
-| 1.1 | 2026-12-23 | Förtydligat kopplingarna till A/E/U-loggen. Korrigerat A-007, A-012 och A-013. Uppdaterat sannolikhetsmotiveringen för risk 3 och konsekvensmotiveringen för risk 4. Förtydligat källan till risk 4, ansvariga, kvarvarande risker och prioritering. |
-
----
-
-### Historisk version – Risk Register v1.0
-
-**OBS:** Originaltexten från version 1.0 är ännu inte tillgänglig i detta dokument. Den ska infogas här oförändrad när originalfilen har hämtats. Version 1.0 ska bevaras som historik och inte användas som aktuell riskbedömning.
-
+| 1.0 | Före 2026-12-23 | Ursprunglig version med bedömning Low/Medium/High. Hela texten finns i filens Git-historik. |
+| 1.1 | 2026-12-23 | Förtydligat kopplingarna till A/E/U-loggen. Korrigerat A-007, A-012 och A-013. Infört poäng 1–5 enligt Risk Scoring Rubric. Uppdaterat sannolikhetsmotiveringen för risk 3 och konsekvensmotiveringen för risk 4. Förtydligat källan till risk 4, ansvariga, kvarvarande risker och prioritering. |
