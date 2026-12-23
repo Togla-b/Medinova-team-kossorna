@@ -23,7 +23,8 @@ Dessa namn avser workshopens flöden och ska inte förväxlas med F1–F10 i lä
 - Flöde 1: Patient (A01) → Patientportal (A04) → Identitetstjänst (A06).
 - Flöde 2: Patient (A01) → Patientportal (A04) → journalsystem (A08) och patientdatalager (A09).
 - A15 är loggning och övervakning i referensdiagrammet, inte verifierad produktionsteknik.
-- I workshopens modell används Records API för behörighetskontroll och Repository för laboratorieinformation. Hur dessa motsvarar MediNovas faktiska komponenter är ännu okänt (U-019, U-021).
+- I workshopens Flöde 2 skickar patientportalen en begäran till journalsystemet (A08), som hämtar laboratoriesvar från patientdatalagret (A09). Behörighet förutsätts innan uppgifterna lämnas ut, men var och hur kontrollen sker är inte verifierat (U-019, U-021).
+
 
 **Underlag:**
 
@@ -60,10 +61,16 @@ Patienten har en giltig session och systemet måste ha en brist som möjliggör 
 Känsliga hälsouppgifter exponeras för obehöriga. Det kan leda till integritetsintrång och en personuppgiftsincident.
 
 **Evidence:**  
-MediNova använder en patientportal och ett elektroniskt journalsystem (E-008). Det finns en rapport om att en patient har sett en annan patients uppgifter, men uppgiftens källa och omfattning behöver verifieras (U-030).
+MediNova använder en patientportal och ett elektroniskt journalsystem (E-008).
+
+Klientrepresentanten har uppgett att patienter bara kan se sina egna journaler (E-003). Detta är inte tekniskt verifierat.
+Det finns även en obekräftad uppgift om att en patient har sett en annan patients uppgifter. Uppgiftens riktighet, källa och omfattning behöver undersökas (U-030).
 
 **Assumption:**  
-Problemet kan bero på en brist i behörighetskontrollen, men den tekniska orsaken är inte bekräftad (A-013).
+A-013 innebär att vi antar att behörigheten kontrolleras innan laboratoriesvar lämnas ut.
+
+F2-I beskriver vad som kan hända om kontrollen är felaktig eller otillräcklig. Vi påstår inte att en sådan brist är bekräftad.
+
 
 **Unknown:**
 
