@@ -49,10 +49,7 @@ Kontrollera på serversidan vid varje begäran att patienten har rätt att läsa
 
 ---
 
+
 **Underlag:** `flode1&2.md`, `Data_flows.md`, systemdiagrammet och A/E/U-loggen.
 
 **Avgränsning:** Den rapporterade händelsen och dess tekniska orsak är inte verifierade.
-
-**Underlag:** `Threat-Analysis/flode1&2.md`, `Diagram-Medinova/Data_flows.md`, systemdiagrammet och A/E/U-loggen.
-
-**Avgränsning:** Den rapporterade händelsen är underlag för analysen, men den tekniska orsaken och omfattningen är fortfarande okända.
