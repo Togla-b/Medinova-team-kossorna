@@ -48,10 +48,10 @@ Patienten begär sina laboratoriesvar via patientportalen.
 
 1. Patienten loggar in i patientportalen.
 2. Patienten begär sina laboratoriesvar.
-3. Portalen skickar begäran till interna applikationstjänster.
+3. I modellen skickar patientportalen (A04) begäran till journalsystemet (A08).
 4. Behörigheten ska kontrolleras innan data lämnas ut.
-5. Uppgifterna hämtas från journalsystem/datalager.
-6. Laboratoriesvaren skickas tillbaka till patientportalen.
+5. Om patienten har behörighet hämtar journalsystemet laboratoriesvaren från patientdatalagret (A09).
+6. I modellen skickas svaren tillbaka via journalsystemet och patientportalen för att visas för patienten.
 
 **Trust boundaries:**
 - Patientens enhet → Patientportal (A04)
@@ -228,7 +228,7 @@ hur de granskas.
 
 1. Var sker behörighetskontrollen för laboratoriesvar?
 2. Kontrolleras patientens behörighet vid varje begäran?
-3. Hur kunde en patient se en annan patients laboratoriesvar?
+3. Stämmer uppgiften att en patient kunde se en annan patients laboratoriesvar, och hur kan vi verifiera den? (U-030)
 4. Loggas åtkomst till patientuppgifter?
 5. Hur säkerställs att laboratoriesvar kopplas till rätt patient?
 
