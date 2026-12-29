@@ -120,7 +120,8 @@ Hoten är möjliga scenarier, inte bekräftade sårbarheter.
 |---|---|---|---|---|---|---|
 | Patient (F2.1) | Ej separat | Relevant: patient-ID ändras i begäran | Relevant: läsning svår att spåra | Relevant: annans svar visas | Ej separat | Ej separat |
 | Patientportal | Ej separat | Relevant: begäran ändras | Relevant: loggning okänd | Relevant: fel svar visas | Relevant: kan inte visa svar | Ej separat |
-| EHR (F2.2–F2.5) | Ej separat | Relevant: labbsvar ändras | Relevant: loggning okänd | Relevant: behörighet förutsätts enligt modellen, men är inte verifierad (U-019) | Relevant: EHR otillgängligt | Ej separat |
+| EHR (F2.2–F2.5) | Ej separat | Relevant: labbsvar ändras | Relevant: loggning okänd | 
+Relevant: behörighet förutsätts enligt modellen, men är inte verifierad (U-019) | Relevant: EHR otillgängligt | Ej separat |
 | Datalager (F2.3–F2.4) | Ej separat | Relevant: lagrade svar ändras | Relevant: läsning ska spåras | Relevant: känslig data | Relevant: hämtning stoppas | Ej separat |
 | Överföring F2.5–F2.6 | Ej separat | Ej separat | Ej separat | Relevant: resultat avlyssnas (U-005) | Ej separat | Ej separat |
 
@@ -180,7 +181,7 @@ Varje hot utgår från lärarens "Questions for students" (Data flows.pdf) eller
 
 | Skydd | Vad vi vet | Status |
 |---|---|---|
-| Autentisering | Personnummer + lösenord via identitetstjänst (E-014) | Modell, ej verifierad |
+| Autentisering | Användarnamn + lösenord via identitetstjänst (E-014) | Modell, ej verifierad |
 | MFA | Referensdiagrammet nämner MFA för F10, men användningen vid patientinloggning är inte verifierad (U-019) | Okänt |
 | "Kom ihåg mig" | Finns, cirka 60 dagar (Robert) | Funktion okänd |
 | Behörighetskontroll | Förutsätts i steg F2.5 enligt lärarens modell. E-003 är ett muntligt påstående. Den faktiska behörighetskontrollen är okänd (U-019). | Ej verifierad |
